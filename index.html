@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application Tracker | Avery Wirthlin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <nav class="nav">
+      <a href="#" class="logo">AW</a>
+      <div>
+        <p class="eyebrow">Portfolio Project</p>
+        <h1>Job Application Tracker</h1>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Internship Search Tool</p>
+        <h2>Track every application in one place.</h2>
+        <p>
+          Add companies, roles, statuses, dates, links, and notes. Your applications
+          save in the browser using localStorage, so the list stays after refreshing.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <strong id="totalApplications">0</strong>
+        <span>Total Applications</span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Application statistics">
+      <div class="stat-card">
+        <strong id="appliedCount">0</strong>
+        <span>Applied</span>
+      </div>
+
+      <div class="stat-card">
+        <strong id="interviewCount">0</strong>
+        <span>Interviewing</span>
+      </div>
+
+      <div class="stat-card">
+        <strong id="offerCount">0</strong>
+        <span>Offers</span>
+      </div>
+
+      <div class="stat-card">
+        <strong id="rejectedCount">0</strong>
+        <span>Rejected</span>
+      </div>
+    </section>
+
+    <section class="app-layout">
+      <form class="application-form" id="applicationForm">
+        <div class="form-header">
+          <h2 id="formTitle">Add Application</h2>
+          <button type="button" class="text-button hidden" id="cancelEditButton">Cancel Edit</button>
+        </div>
+
+        <input type="hidden" id="applicationId" />
+
+        <label>
+          Company
+          <input type="text" id="companyInput" placeholder="Example: Microsoft" required />
+        </label>
+
+        <label>
+          Role
+          <input type="text" id="roleInput" placeholder="Example: Software Engineer Intern" required />
+        </label>
+
+        <label>
+          Status
+          <select id="statusInput" required>
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </label>
+
+        <label>
+          Date Applied
+          <input type="date" id="dateInput" required />
+        </label>
+
+        <label>
+          Job Link
+          <input type="url" id="linkInput" placeholder="https://example.com/job-posting" />
+        </label>
+
+        <label>
+          Notes
+          <textarea id="notesInput" rows="4" placeholder="Recruiter name, next steps, interview notes, etc."></textarea>
+        </label>
+
+        <button class="primary-button" type="submit" id="submitButton">Add Application</button>
+      </form>
+
+      <section class="applications-section">
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search company or role..." />
+
+          <select id="filterInput">
+            <option value="All">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+
+          <button class="secondary-button" id="clearButton" type="button">Clear All</button>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No applications found.</h3>
+          <p>Add a new application or change your search/filter.</p>
+        </div>
+
+        <div class="application-list" id="applicationList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Avery Wirthlin with HTML, CSS, JavaScript, and localStorage.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
